@@ -1,0 +1,39 @@
+# === Font (Hack Nerd Font — required for p10k icons) ===
+font-family = "Hack Nerd Font"
+font-size = 14
+font-thicken = true
+
+# === Theme (matches bat's Catppuccin Mocha) ===
+theme = "Catppuccin Mocha"
+background-opacity = 1
+
+# === Startup: auto-attach the 'work' tmux session (9-tab workspace + claude recovery) ===
+command = /Users/nicknetic/.local/bin/work-session
+
+# === Window ===
+window-padding-x = 10
+window-padding-y = 8
+macos-titlebar-style = transparent
+# never restore native surfaces — tmux 'work' is the real persistence layer.
+# 'always' restored stale pre-config tabs on relaunch (old tabs + wrong theme).
+window-save-state = never
+
+# === Don't let Ghostty auto-update/force-relaunch itself (brew manages it) ===
+auto-update = off
+
+# === Keybindings — option-as-alt makes your fzf Alt-C / Alt-bindings work ===
+macos-option-as-alt = true
+
+# Cmd+V sends ^V (0x16) into tmux, which routes paste by pane (image for claude,
+# text for shells). Lets the Mac paste key work for image paste inside Claude Code.
+keybind = super+v=text:\x16
+
+# === Scrollback (large buffer; tmux handles real persistence) ===
+scrollback-limit = 100000
+
+# === Quality of life ===
+copy-on-select = clipboard
+confirm-close-surface = false
+mouse-hide-while-typing = true
+shell-integration = zsh
+shell-integration-features = cursor,sudo,title
